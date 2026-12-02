@@ -38,7 +38,7 @@
       "url": "https://euvarov.me/en/cv/",
       "name": "Evgenii Uvarov — CV: Senior Python Backend, Payments & Fintech",
       "inLanguage": "en",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-02",
       "mainEntity": {
         "@id": "https://euvarov.me/#person"
       }
@@ -52,8 +52,8 @@
         "Евгений Уваров"
       ],
       "url": "https://euvarov.me/",
-      "jobTitle": "Senior Backend Developer (Python)",
-      "description": "Senior Python backend developer with 10+ years of commercial development, the last 4 in payments and fintech (Life Pay / Fortis). Saint Petersburg, Russia.",
+      "jobTitle": "Senior Python Developer (Backend, Fintech)",
+      "description": "Senior Python developer in payment systems: online acquiring, Faster Payments, billing and subscriptions (Life Pay / Fortis). Saint Petersburg, Russia.",
       "email": "mailto:e.uvarov@me.com",
       "address": {
         "@type": "PostalAddress",
@@ -104,8 +104,8 @@
 
   <header class="page-head">
     <h1>Evgenii Uvarov</h1>
-    <p class="role">Senior Backend Developer · Python</p>
-    <p class="location">Saint Petersburg, Russia · remote, hybrid or on-site · open to relocation</p>
+    <p class="role">Senior Python Developer (Backend, Fintech)</p>
+    <p class="location">Saint Petersburg, Russia · remote, hybrid or on-site · relocation negotiable</p>
   </header>
 
   <nav class="contacts" aria-label="Contact">
@@ -120,116 +120,71 @@
   </div>
 
   <main>
-    <p class="lede">Backend developer with 10+ years of commercial Python development, the last four in payments and fintech. I usually own a service from the first commit through production and beyond: API contract, code, deployment, monitoring, incident response.</p>
-    <p class="lede">I care about the boring things: idempotent migrations, integrations that don't break, logs and traces you can actually debug with, and deployments with zero impact on users.</p>
+    <p class="lede">Senior Python developer in payment systems: online acquiring, Faster Payments (SBP), billing and subscriptions. I design and own services from architecture to production: microservices, Kafka, Temporal, PostgreSQL, Kubernetes, observability. Took part in hiring, planning and mentoring.</p>
 
     <h2>Experience</h2>
 
     <div class="company-block">
-      <h3>Life Pay / Fortis <span class="dates">· Jul 2022 — present</span></h3>
-      <p class="role">Backend Developer · fintech for small and medium businesses in Russia: acquiring, Faster Payments (SBP), online cash registers</p>
+      <h3>Life Pay / Fortis <span class="dates">· June 2022 — present</span></h3>
+      <p class="role">Senior Python Developer · one company: 2022–2025 — the Russian business (Life Pay online acquiring), since 2024 — Fortis, an international product (MENA) for small and medium businesses</p>
+
+      <h4>Life Pay (Russia): online acquiring and Faster Payments <span class="dates">· June 2022 — April 2025</span></h4>
+      <ul class="bullets">
+        <li><strong>Faster Payments (SBP) in online acquiring.</strong> For about 2.5 years I was solely responsible for the area: architecture, evolution, metrics, production and on-call, third-line support and handling client escalations. Scale in 2024: ~350k payments a year (~1k a day), 100+ merchants.</li>
+        <li><strong>Evolving the online acquiring payment core.</strong> Built two-stage payment management (capturing and releasing holds) at the product team's request — for scenarios where the amount can change: delivery, booking. Together with the team, moved online acquiring legacy from PHP to Python 3 services within a year — back office, merchant portal, API. Parts were switched to the new services one at a time with no downtime for merchants, which significantly cut time to market.</li>
+        <li><strong>Payment reliability.</strong> Eliminated false payment notifications, repeat payment of an already paid order and 3DS payment hangs.</li>
+        <li>Periodically took on team lead duties: sprint planning and running sprints, releases, hiring.</li>
+      </ul>
 
       <h4>Fortis (MENA): merchant self-service <span class="dates">· 2024 — present</span></h4>
       <ul class="bullets">
-        <li><strong>Self-service onboarding.</strong> A web portal where merchants register on their own, with registration steps orchestrated in Temporal. Wrote a substantial part of the workflows, with compensations and idempotent retries, and built a workflow registry page listing each workflow with its input and output JSON schemas.</li>
-        <li><strong>Authentication.</strong> Customized Keycloak: sign-in via token exchange, magic links, OTP and Sign in with Google, multi-layer brute-force protection. Built a Keycloak adapter service on FastAPI, and added API-key authorization for the Public API.</li>
-        <li><strong>Pricing and subscriptions.</strong> Worked on the pricing and subscriptions platform from the first AWS build to production in 2025; in 2026, built billing and add-ons. Designed and built a tariff/entitlements gateway for POS terminals from scratch, and validated it in shadow mode on live traffic: request mirroring, diffing against the BFF in Prometheus and Grafana, chaos testing for failure handling.</li>
-        <li><strong>Files and KYC.</strong> Built a file service from scratch and shipped it to production in 5 months: S3 storage, on-the-fly image resizing and transformations, background generation of variants, HEIC, WebP and PDF. Designed the KYC data model and built a document upload service.</li>
-        <li><strong>Merchant portal.</strong> Built a dashboard service for the merchant portal and a Zendesk ticket-enrichment service from scratch.</li>
-        <li><strong>HubSpot.</strong> Built merchant onboarding from a CRM deal and export of AI assistant and merchant portal usage metrics to HubSpot. For payment links from deals, extended the MyFatoorah adapter to support multiple accounts isolated by domain.</li>
-        <li><strong>Code quality and contracts.</strong> With the team, rolled out linters, pre-commit, CODEOWNERS and SonarQube across roughly 15 projects. Wrote OpenAPI specs for some services, and covered API-first services with contract tests using Schemathesis.</li>
-        <li><strong>Observability and reliability.</strong> With the team, set up end-to-end tracing including Temporal workers, Sentry environments and Prometheus metrics for on-call. Built an Ansible-based Vault secrets configurator for disaster recovery.</li>
+        <li><strong>Centralized tariff and subscription management.</strong> Built the merchant tariff and subscription platform as part of the team: tariff catalog, subscription lifecycle, activation of add-ons beyond the plan. The platform now carries about 3,500 active subscriptions.</li>
+        <li><strong>Merchant self-service.</strong> Built merchant self sign-up (Temporal) and the HubSpot sales funnel integration together with the team. I own the KYC document service (from design to release in 5 months) and the merchant dashboard service.</li>
+        <li><strong>Merchant AI assistant.</strong> Together with the LLM team, built the backend for the AI assistant. Since autumn 2026 I have been developing it mostly on my own, including prompts and tool use.</li>
       </ul>
 
-      <h4>AI in development <span class="dates">· 2025 — present</span></h4>
-      <ul class="bullets">
-        <li>Built the Telegram interface for the merchant AI assistant (OIDC via Keycloak, Redis sessions, SSE streaming) and the data layer behind the LLM tool: it picks the data source and returns data in a single format. When the assistant moved to a separate perimeter with different data-residency requirements, connected new BFFs and adapted the infrastructure.</li>
-        <li>Evaluated AI-based MR review using a test MR seeded with intentional bugs: compared qodo, kodus and my own prototype on local models. The paid agents missed bugs and gave inconsistent results across runs, so I proposed combining static analysis with parallel review of diff chunks.</li>
-        <li>About a year of daily development with Claude Code, Cursor before that. Moved my setup to a provider-agnostic source: rules, skills, MCP and permissions live in one place (AGENTS.md), from which a tested generator builds configs for Claude Code and opencode. Measured token usage across 17 sessions and restructured my workflow around it: reading code in subagents, handoff hooks between sessions, and my own usage tracking.</li>
-      </ul>
-
-      <h4>Life Pay (Russia): online acquiring <span class="dates">· 2022 — 2025</span></h4>
-      <ul class="bullets">
-        <li>For about 2.5 years, owned the payment links system and the SBP (Faster Payments System) Telegram bot as the original author: API v1 and v2, a client library, multi-tenancy, admin panel, metrics, support, and the track's quarterly roadmap.</li>
-        <li>Built a service from scratch that relays card transactions into a unified merchant portal via Kafka: from message schemas to production, including a DLQ.</li>
-        <li>Planned and ran the back-office migration from Python 2 and PHP to Python 3 and a current Django version, including moving database migrations from raw SQL to Alembic and then to Django migrations.</li>
-        <li>In the payment gateway service, implemented the Yandex Split (BNPL) integration and, as groundwork for the MENA launch, the first MyFatoorah integration: refunds, webhook signature verification, multi-currency support, recurring payments.</li>
-        <li>In the payment core, built two-stage payment handling (hold, confirm, void) and blocked repeat payment of an already-paid order; in the back office, built transaction status checks and status alignment on reconciliation mismatches.</li>
-        <li>Stabilized the payment flow: eliminated 3DS hangs, false payment notifications, and duplicate orders caused by messenger link-preview bots.</li>
-      </ul>
-
-      <h4>Team and process</h4>
-      <ul class="bullets">
-        <li>Conducted technical interviews for hiring.</li>
-        <li>Periodically took over part of my manager's duties: sprint planning, releases, running projects.</li>
-      </ul>
-
-      <p class="stack"><b>Stack:</b> Python, FastAPI, Flask, Django, SQLAlchemy, Temporal, Keycloak, PostgreSQL, Redis, Kafka, S3, Kubernetes (EKS), GitLab CI, Vault, OpenTelemetry, Sentry, Prometheus, Grafana</p>
+      <p class="stack"><b>Stack:</b> Python, FastAPI, Django, Flask, Connexion, SQLAlchemy, Temporal, Keycloak, PostgreSQL, Redis, Kafka, S3, Kubernetes (EKS), GitLab CI, Vault, OpenTelemetry, Sentry, Prometheus, Grafana</p>
     </div>
 
     <div class="company-block compact">
-      <h3>EPAM Systems <span class="dates">· Jan 2021 — Jun 2022 (1 yr 6 mo)</span></h3>
-      <p class="role">Senior Software Engineer · Saint Petersburg</p>
+      <h3>EPAM Systems <span class="dates">· January 2021 — June 2022</span></h3>
+      <p class="role">Senior Python Developer · Saint Petersburg</p>
       <ul class="bullets">
-        <li>Built and launched a search and metadata portal for a client from scratch: REST API on Django and FastAPI, search on Elasticsearch.</li>
-        <li>Built microservices on AWS (ECS, Lambda, SQS, S3) and ETL pipelines on AWS Glue and PySpark.</li>
-        <li>Owned the backend side of every feature on the project.</li>
-        <li>Introduced unit testing and code style checks (pytest, flake8) on the team, and sped up builds and deployment. Infrastructure on Terraform.</li>
-        <li>Mentored and trained interns and junior developers.</li>
+        <li><strong>Moving a large medtech company's corporate system from an on-premise proprietary platform to AWS.</strong> Developed ETL pipelines (Glue, PySpark) for the data lake, with a metadata search portal and dashboards on top.</li>
+        <li>Led all backend development of my project, owned its evolution and quality, and partly the architecture. REST APIs on Django and FastAPI, Elasticsearch search, Terraform infrastructure.</li>
+        <li>Mentored interns and junior developers: four mentees independently confirmed a Middle grade at EPAM and strengthened their standing in the company.</li>
       </ul>
-      <p class="stack"><b>Stack:</b> Python, Django, FastAPI, SQLAlchemy, PySpark, PostgreSQL, Elasticsearch, AWS (ECS, Lambda, SQS, S3, Glue, Athena), Terraform</p>
     </div>
 
     <div class="company-block compact">
-      <h3>JetBrains <span class="dates">· Jun 2019 — Dec 2020 (1 yr 7 mo)</span></h3>
-      <p class="role">Backend Developer · Saint Petersburg</p>
+      <h3>JetBrains <span class="dates">· June 2019 — December 2020</span></h3>
+      <p class="role">Python Developer · Saint Petersburg</p>
       <ul class="bullets">
-        <li>Maintained the backend of jetbrains.com and its satellite sites on Django and Jinja: refactoring, unit tests.</li>
-        <li>Migrated form-submission handling to an asynchronous AWS pipeline (SQS, S3, Lambda) written in Kotlin.</li>
-        <li>Owned infrastructure and CI/CD: Terraform, TeamCity.</li>
-        <li>Ran load testing of the site's backend in Apache JMeter.</li>
-        <li>Reworked the Zendesk and Marketo integrations, and helped with the Crowdin integration: file merging, exporting and importing translations.</li>
+        <li>Maintained and modernized the Django backend of jetbrains.com and satellite sites: untangled legacy code, moved it to modern technologies, shipped other teams' solutions to the site.</li>
+        <li>Took part in localizing the entire jetbrains.com portal: integration with the Crowdin translation platform, file merging, uploading and downloading translations.</li>
+        <li>Moved form submissions to an asynchronous AWS pipeline (SQS, Lambda in Kotlin), reworked the Zendesk and Marketo integrations, ran load testing. Infrastructure and CI/CD — Terraform, TeamCity.</li>
       </ul>
-      <p class="stack"><b>Stack:</b> Python, Django, Jinja, Kotlin, JavaScript, AWS, Terraform, TeamCity</p>
     </div>
 
     <div class="company-block compact">
-      <h3>RAWG.io <span class="dates">· Aug 2018 — May 2019 (10 mo)</span></h3>
-      <p class="role">Backend Developer · remote · a video game recommendation service, the "IMDb for games"</p>
+      <h3>Earlier</h3>
       <ul class="bullets">
-        <li>Built the backend for user-generated content and the recommendation system, based on user-based collaborative filtering: Django, PostgreSQL, Redis.</li>
-        <li>Search and filters on Elasticsearch and PostgreSQL full-text search, plus a real-time top-100 ranking.</li>
+        <li><strong>RAWG.io</strong> · 2018 — 2019 · Python developer, backend of a video game recommendation service: user content, recommendations, Elasticsearch search.</li>
+        <li><strong>GOST-group</strong> · 2016 — 2018 · Python developer, web applications on Django and Tornado, a Go service parsing telemetry from field sites.</li>
       </ul>
-      <p class="stack"><b>Stack:</b> Python, DRF, PostgreSQL, Celery, Elasticsearch, RabbitMQ, Docker</p>
-    </div>
-
-    <div class="company-block compact">
-      <h3>GOST-group <span class="dates">· Jun 2016 — Aug 2018 (2 yr 3 mo)</span></h3>
-      <p class="role">Python Developer · Moscow</p>
-      <ul class="bullets">
-        <li>Developed web applications on Django and Tornado (forms, data analytics, a geodata admin panel) and a Go service for parsing binary data from field equipment.</li>
-      </ul>
-      <p class="stack"><b>Stack:</b> Python, Django, Tornado, Go, PostgreSQL, Redis, Celery</p>
     </div>
 
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>Languages</dt><dd>Python, SQL; some Go and Kotlin</dd>
-      <dt>Backend</dt><dd>FastAPI, Django / DRF, Flask, SQLAlchemy + Alembic, pydantic, Celery, Temporal</dd>
-      <dt>Payments</dt><dd>online acquiring, Faster Payments (SBP), 3-D Secure, two-stage payments, refunds and recurring payments, BNPL, signed webhooks, transaction status reconciliation, idempotency</dd>
-      <dt>Data</dt><dd>PostgreSQL, Redis, Kafka, Elasticsearch, S3</dd>
-      <dt>Auth</dt><dd>Keycloak, OIDC, JWT, OTP</dd>
-      <dt>Infrastructure</dt><dd>Kubernetes, Docker, GitLab CI, Terraform, Vault, AWS</dd>
-      <dt>Observability</dt><dd>OpenTelemetry, Sentry, Prometheus, Grafana</dd>
-      <dt>Testing</dt><dd>pytest, Schemathesis, SonarQube</dd>
-      <dt>AI-assisted development</dt><dd>Claude Code, MCP, subagents, opencode, local models (Ollama)</dd>
+      <dt>Backend</dt><dd>Python, SQL, FastAPI, Django / DRF, SQLAlchemy, Temporal, Celery</dd>
+      <dt>Payments</dt><dd>online acquiring, Faster Payments (SBP), 3DS, two-stage and recurring payments, refunds, webhooks, reconciliation, idempotency</dd>
+      <dt>Data and auth</dt><dd>PostgreSQL, Redis, Kafka, Elasticsearch, S3, Keycloak, OIDC</dd>
+      <dt>Infrastructure</dt><dd>Kubernetes, Docker, GitLab CI, Terraform, Vault, AWS, OpenTelemetry, Sentry, Prometheus, Grafana</dd>
+      <dt>AI development</dt><dd>Claude Code — about a year of daily use; architecture, tests and review stay with me. MCP, LangChain, Langfuse in personal and some work projects</dd>
     </dl>
 
-    <h2>Education</h2>
-    <p>Academy of Social Management, Moscow, 2006 — 2011<br>Public Administration</p>
-
-    <h2>Languages</h2>
-    <p>Russian — native<br>English — B2</p>
+    <h2>Education and languages</h2>
+    <p>Academy of Social Management, Public Administration, 2011<br>Russian — native, English — B1</p>
 
     <div class="cta-row">
       <a class="btn" href="/cv/">Русская версия</a>
@@ -238,7 +193,7 @@
   </main>
 
   <footer class="page-foot">
-    <span>Evgenii Uvarov, updated <time class="updated" datetime="2026-11">November 2026</time></span>
+    <span>Evgenii Uvarov, updated <time class="updated" datetime="2026-12">December 2026</time></span>
     <nav><a href="/en/">Home</a> · <a href="/cv/">Русский</a></nav>
   </footer>
 

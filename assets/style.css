@@ -232,19 +232,21 @@ a { color: var(--accent); }
   footer.page-foot { flex-direction: column; }
 }
 
-/* Hide secondary bullets when printing to shorten the PDF. Currently still
-   lands around 4 pages for this much experience; mark more .print-trim
-   candidates in the HTML if a hard 3-page cap is required. */
+/* Hide secondary bullets when printing to shorten the PDF. The CV targets
+   2 A4 pages; mark .print-trim candidates in the HTML if it grows past that. */
 @media print {
   .print-trim { display: none !important; }
 }
 
 @media print {
-  @page { size: A4; margin: 15mm 18mm; }
+  @page { size: A4; margin: 12mm 16mm; }
 
   body { font-size: 10.5pt; line-height: 1.32; color: #000; background: #fff; }
 
   .lang-switch, .cta-row, .no-print, footer.page-foot nav { display: none !important; }
+
+  .wrap { padding: 0; }
+  footer.page-foot { margin-top: 10pt; padding-top: 4pt; }
 
   nav.contacts { font-size: 9.5pt; margin-bottom: 14pt; }
   nav.contacts a { border-bottom: none; }

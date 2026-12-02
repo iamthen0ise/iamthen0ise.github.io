@@ -1,8 +1,8 @@
 # Евгений Уваров (Evgenii Uvarov)
 
-> Senior backend-разработчик на Python, Санкт-Петербург. 10+ лет коммерческой разработки, последние 4 года — платежи и финтех (интернет-эквайринг, СБП, 3DS, двухстадийные платежи, платформа тарифов и подписок). Открыт к предложениям: удалённо, гибрид или офис, готов к переезду.
+> Senior backend-разработчик на Python, Санкт-Петербург. 10+ лет коммерческой разработки, последние 4 года — платежи и финтех (интернет-эквайринг, СБП, 3DS, двухстадийные платежи, платформа тарифов и подписок). Открыт к предложениям: удалённо, гибрид или офис, переезд — по договорённости.
 
-Senior Python backend developer based in Saint Petersburg, Russia. 10+ years of commercial development, the last 4 in payments and fintech (online acquiring, Faster Payments System, 3-D Secure, two-stage payments, pricing and subscriptions platform). Open to remote, hybrid or on-site roles and relocation.
+Senior Python backend developer based in Saint Petersburg, Russia. 10+ years of commercial development, the last 4 in payments and fintech (online acquiring, Faster Payments System, 3-D Secure, two-stage payments, pricing and subscriptions platform). Open to remote, hybrid or on-site roles; relocation negotiable.
 
 ## Резюме / Resume
 

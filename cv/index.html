@@ -38,7 +38,7 @@
       "url": "https://euvarov.me/cv/",
       "name": "Евгений Уваров — CV: Senior Python backend, платежи и финтех",
       "inLanguage": "ru",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-02",
       "mainEntity": {
         "@id": "https://euvarov.me/#person"
       }
@@ -52,8 +52,8 @@
         "Eugene Uvarov"
       ],
       "url": "https://euvarov.me/",
-      "jobTitle": "Senior backend-разработчик (Python)",
-      "description": "Senior backend-разработчик на Python, 10+ лет коммерческой разработки, последние 4 года — платежи и финтех (Life Pay / Fortis). Санкт-Петербург.",
+      "jobTitle": "Senior Python-разработчик (Backend, Fintech)",
+      "description": "Senior Python-разработчик в платёжных системах: интернет-эквайринг, СБП, биллинг и подписки (Life Pay / Fortis). Санкт-Петербург.",
       "email": "mailto:e.uvarov@me.com",
       "address": {
         "@type": "PostalAddress",
@@ -104,8 +104,8 @@
 
   <header class="page-head">
     <h1>Евгений Уваров</h1>
-    <p class="role">Senior backend-разработчик · Python</p>
-    <p class="location">Санкт-Петербург · удалённо, гибрид или офис · готов к переезду</p>
+    <p class="role">Senior Python-разработчик (Backend, Fintech)</p>
+    <p class="location">Санкт-Петербург · удалённо, гибрид или офис · переезд — по договорённости</p>
   </header>
 
   <nav class="contacts" aria-label="Контакты">
@@ -120,116 +120,71 @@
   </div>
 
   <main>
-    <p class="lede">Backend-разработчик, 10+ лет коммерческой разработки на Python, последние четыре года — платежи и финтех. Обычно веду сервис от первого коммита до прода и дальше: контракт API, код, деплой, мониторинг, разбор инцидентов.</p>
-    <p class="lede">Важным считаю скучные вещи: идемпотентные миграции, интеграции, которые не ломаются, логи и трейсы, по которым можно разобраться, и деплойменты без последствий для пользователей.</p>
+    <p class="lede">Senior Python-разработчик в платёжных системах: интернет-эквайринг, СБП, биллинг и подписки. Проектирую и веду сервисы от архитектуры до прода: микросервисы, Kafka, Temporal, PostgreSQL, Kubernetes, observability. Участвовал в найме, планировании и менторинге.</p>
 
     <h2>Опыт работы</h2>
 
     <div class="company-block">
-      <h3>Life Pay / Fortis <span class="dates">· июль 2022 — н. в.</span></h3>
-      <p class="role">Backend-разработчик · финтех для малого и среднего бизнеса в России: эквайринг, СБП, онлайн-кассы</p>
+      <h3>Life Pay / Fortis <span class="dates">· июнь 2022 — н. в.</span></h3>
+      <p class="role">Senior Python-разработчик · одна компания: 2022–2025 — российское направление (интернет-эквайринг Life Pay), с 2024 — международный продукт Fortis (MENA) для малого и среднего бизнеса</p>
+
+      <h4>Life Pay (РФ): интернет-эквайринг и СБП <span class="dates">· июнь 2022 — апрель 2025</span></h4>
+      <ul class="bullets">
+        <li><strong>СБП в интернет-эквайринге.</strong> Около 2,5 лет единолично отвечал за направление: архитектура, развитие, метрики, продакшен и дежурства, третья линия поддержки и разбор обращений клиентов. Масштаб в 2024 году: ~350 тыс. оплат в год (~1 тыс. в день), более 100 мерчантов.</li>
+        <li><strong>Развитие платёжного ядра интернет-эквайринга.</strong> Разработал управление двухстадийными платежами (подтверждение и отмена холда) по запросу продукта — для сценариев, где сумма может меняться: доставка, бронирование. Вместе с командой за год перевели легаси интернет-эквайринга с PHP на сервисы на Python 3 — бэк-офис, кабинет мерчанта, API. Части переключали на новые сервисы по одной, без остановки работы мерчантов, — это существенно сократило time to market.</li>
+        <li><strong>Надёжность платежей.</strong> Устранил ложные уведомления об оплате, повторную оплату уже оплаченного заказа и зависания оплаты на 3DS.</li>
+        <li>Периодически брал на себя задачи тимлида: планирование и ведение спринтов, релизы, участие в найме.</li>
+      </ul>
 
       <h4>Fortis (MENA): self-service мерчантов <span class="dates">· 2024 — н. в.</span></h4>
       <ul class="bullets">
-        <li><strong>Self-service онбординг.</strong> Веб-портал, где мерчант регистрируется сам; шаги регистрации оркестрируются в Temporal. Написал значительную часть workflow с компенсациями и идемпотентными повторами, сделал страницу-реестр workflows с JSON-схемами входа и выхода.</li>
-        <li><strong>Авторизация.</strong> Кастомизация Keycloak: вход через token exchange, magic link, OTP и Sign in with Google, многоуровневая защита от брутфорса. Написал сервис-адаптер к Keycloak на FastAPI, сделал авторизацию Public API по API-ключам.</li>
-        <li><strong>Тарифы и подписки.</strong> Разрабатывал платформу тарифов и подписок от первой сборки в AWS до прода в 2025 году, в 2026 году сделал биллинг и аддоны. Спроектировал и написал с нуля шлюз тарифных прав для POS-кассы и проверял его «в тени» на боевом трафике: зеркалирование запросов, расхождения с BFF в Prometheus и Grafana, chaos-тест отказа.</li>
-        <li><strong>Файлы и KYC.</strong> Написал с нуля файловый сервис и вывел его в прод за 5 месяцев: хранение в S3, ресайз и трансформации изображений на лету, фоновая нарезка вариантов, HEIC, WebP и PDF. Спроектировал модель данных KYC и сделал сервис загрузки документов.</li>
-        <li><strong>Кабинет мерчанта.</strong> Написал с нуля dashboard-сервис личного кабинета и сервис обогащения тикетов Zendesk.</li>
-        <li><strong>HubSpot.</strong> Сделал онбординг мерчанта из сделки в CRM и выгрузку в HubSpot метрик использования AI-ассистента и портала. Для платёжных ссылок из сделок доработал адаптер MyFatoorah: несколько аккаунтов с изоляцией по домену.</li>
-        <li><strong>Качество кода и контракты.</strong> Вместе с командой внедрили линтеры, pre-commit, CODEOWNERS и SonarQube примерно на 15 проектах. Для части сервисов писал OpenAPI-спецификации, в API-first сервисах покрывал контракты тестами на Schemathesis.</li>
-        <li><strong>Наблюдаемость и надёжность.</strong> Вместе с командой настроили сквозную трассировку, включая Temporal-воркеры, Sentry environments и Prometheus-метрики для on-call. Сделал Ansible-конфигуратор секретов Vault для disaster recovery.</li>
+        <li><strong>Централизованное управление тарифами и подписками.</strong> Разработал в команде платформу тарифов и подписок мерчантов: каталог тарифов, жизненный цикл подписки, активация аддонов сверх тарифа. Сейчас на платформе около 3,5 тыс. активных подписок.</li>
+        <li><strong>Self-service мерчантов.</strong> С командой построил самостоятельную регистрацию мерчанта (Temporal) и интеграцию с воронкой продаж в HubSpot. Отвечаю за KYC-сервис документов (от проектирования до релиза за 5 месяцев) и сервис дашбордов для мерчантов.</li>
+        <li><strong>AI-ассистент мерчанта.</strong> Вместе с LLM-командой построил бэкенд для AI-ассистента. С осени 2026 развиваю его в основном сам, в том числе промпты и tool use.</li>
       </ul>
 
-      <h4>AI в разработке <span class="dates">· 2025 — н. в.</span></h4>
-      <ul class="bullets">
-        <li>Сделал для AI-ассистента мерчанта Telegram-интерфейс (OIDC через Keycloak, сессии в Redis, SSE-стриминг) и слой данных за инструментом LLM: слой выбирает источник и отдаёт данные в едином формате. При переносе ассистента на отдельный контур с другими требованиями к размещению данных подключил новые BFF и доработал инфраструктуру.</li>
-        <li>Исследовал AI-ревью MR: завёл тестовый MR с намеренными ошибками и сравнил на нём qodo, kodus и свой прототип на локальных моделях. Платные агенты пропускали ошибки и давали разный результат от прогона к прогону, поэтому предложил связку статанализа и параллельной проверки кусков diff.</li>
-        <li>Около года разрабатываю с Claude Code, до этого — Cursor. Перевёл свой сетап на провайдер-агностичный: правила, навыки, MCP и права живут в одном источнике (AGENTS.md), из которого генератор с тестами собирает конфиги для Claude Code и opencode. Замерил расход токенов по 17 сессиям и перестроил работу: чтение кода в субагентах, хуки передачи дел между сессиями, свой учёт расхода.</li>
-      </ul>
-
-      <h4>Life Pay (РФ): интернет-эквайринг <span class="dates">· 2022 — 2025</span></h4>
-      <ul class="bullets">
-        <li>Около 2,5 лет вёл систему платёжных ссылок и Telegram-бот СБП как первый автор: API v1 и v2, клиентская библиотека, мультитенантность, админка, метрики, поддержка, квартальные задачи направления.</li>
-        <li>Написал с нуля сервис, который ретранслирует карточные транзакции в единый личный кабинет через Kafka: от схем сообщений до прода, с DLQ.</li>
-        <li>Спланировал и провёл миграцию бэк-офиса с Python 2 и PHP на Python 3 и актуальный Django, включая перевод миграций с SQL на Alembic, а затем на Django-миграции.</li>
-        <li>В сервисе платёжных шлюзов сделал интеграцию Yandex Split (BNPL), а для подготовки выхода на рынок MENA — первую интеграцию MyFatoorah: возвраты, проверка подписи вебхуков, мультивалютность, рекуррентные платежи.</li>
-        <li>В платёжном ядре сделал обработку двухстадийных платежей (холд, подтверждение, отмена) и запрет повторной оплаты уже оплаченного заказа, в бэк-офисе — проверку статусов транзакций и их выравнивание при расхождениях сверки.</li>
-        <li>Наладил стабильную работу платёжного флоу: устранил зависания 3DS, ложные уведомления об оплате и дубли заказов из-за превью-ботов мессенджеров.</li>
-      </ul>
-
-      <h4>Команда и процессы</h4>
-      <ul class="bullets">
-        <li>Проводил технические интервью при найме.</li>
-        <li>Периодически брал на себя часть задач руководителя: планирование спринтов, релизы, ведение проектов.</li>
-      </ul>
-
-      <p class="stack"><b>Стек:</b> Python, FastAPI, Flask, Django, SQLAlchemy, Temporal, Keycloak, PostgreSQL, Redis, Kafka, S3, Kubernetes (EKS), GitLab CI, Vault, OpenTelemetry, Sentry, Prometheus, Grafana</p>
+      <p class="stack"><b>Стек:</b> Python, FastAPI, Django, Flask, Connexion, SQLAlchemy, Temporal, Keycloak, PostgreSQL, Redis, Kafka, S3, Kubernetes (EKS), GitLab CI, Vault, OpenTelemetry, Sentry, Prometheus, Grafana</p>
     </div>
 
     <div class="company-block compact">
-      <h3>EPAM Systems <span class="dates">· январь 2021 — июнь 2022 (1 год 6 мес.)</span></h3>
-      <p class="role">Senior software engineer · Санкт-Петербург</p>
+      <h3>EPAM Systems <span class="dates">· январь 2021 — июнь 2022</span></h3>
+      <p class="role">Senior Python-разработчик · Санкт-Петербург</p>
       <ul class="bullets">
-        <li>Разработал и запустил с нуля портал поиска и метаданных для заказчика: REST API на Django и FastAPI, поиск на Elasticsearch.</li>
-        <li>Сделал микросервисы на AWS (ECS, Lambda, SQS, S3) и ETL-пайплайны на AWS Glue и PySpark.</li>
-        <li>Вёл backend-часть всех фич проекта.</li>
-        <li>Внедрил в команде юнит-тесты и проверку стиля кода (pytest, flake8), ускорил сборку и деплой. Инфраструктура — на Terraform.</li>
-        <li>Занимался менторингом и обучением стажёров и junior-разработчиков.</li>
+        <li><strong>Перенос корпоративной системы крупной medtech-компании с локальной проприетарной платформы в AWS.</strong> Разрабатывал ETL-пайплайны (Glue, PySpark) для дата-лейка, а поверх него — портал поиска по метаданным и дашборды.</li>
+        <li>Вёл всю backend-разработку своего проекта, отвечал за развитие и качество, частично — за архитектуру. REST API на Django и FastAPI, поиск на Elasticsearch, инфраструктура на Terraform.</li>
+        <li>Менторил стажёров и junior-разработчиков: четверо подопечных независимо подтвердили в EPAM грейд Middle и укрепили своё положение в компании.</li>
       </ul>
-      <p class="stack"><b>Стек:</b> Python, Django, FastAPI, SQLAlchemy, PySpark, PostgreSQL, Elasticsearch, AWS (ECS, Lambda, SQS, S3, Glue, Athena), Terraform</p>
     </div>
 
     <div class="company-block compact">
-      <h3>JetBrains <span class="dates">· июнь 2019 — декабрь 2020 (1 год 7 мес.)</span></h3>
-      <p class="role">Backend-разработчик · Санкт-Петербург</p>
+      <h3>JetBrains <span class="dates">· июнь 2019 — декабрь 2020</span></h3>
+      <p class="role">Python-разработчик · Санкт-Петербург</p>
       <ul class="bullets">
-        <li>Поддерживал backend jetbrains.com и сателлитных сайтов на Django и Jinja: рефакторинг, юнит-тесты.</li>
-        <li>Перевёл обработку отправки форм на асинхронный пайплайн в AWS (SQS, S3, Lambda) на Kotlin.</li>
-        <li>Отвечал за инфраструктуру и CI/CD: Terraform, TeamCity.</li>
-        <li>Проводил нагрузочное тестирование backend сайта в Apache JMeter.</li>
-        <li>Переработал интеграции с Zendesk и Marketo, помогал с интеграцией Crowdin: слияние файлов, выгрузка и загрузка переводов.</li>
+        <li>Поддерживал и модернизировал backend jetbrains.com и сателлитных сайтов на Django: разбирал легаси, переводил на современные технологии, выводил на сайт решения других команд.</li>
+        <li>Участвовал в локализации всего портала jetbrains.com: интеграция с платформой переводов Crowdin, слияние файлов, выгрузка и загрузка переводов.</li>
+        <li>Перевёл отправку форм на асинхронный пайплайн в AWS (SQS, Lambda на Kotlin), переработал интеграции с Zendesk и Marketo, провёл нагрузочное тестирование. Инфраструктура и CI/CD — Terraform, TeamCity.</li>
       </ul>
-      <p class="stack"><b>Стек:</b> Python, Django, Jinja, Kotlin, JavaScript, AWS, Terraform, TeamCity</p>
     </div>
 
     <div class="company-block compact">
-      <h3>RAWG.io <span class="dates">· август 2018 — май 2019 (10 мес.)</span></h3>
-      <p class="role">Backend-разработчик · удалённо · сервис рекомендаций видеоигр, «IMDb для игр»</p>
+      <h3>Ранее</h3>
       <ul class="bullets">
-        <li>Backend пользовательского контента и рекомендательной системы на user-based коллаборативной фильтрации: Django, PostgreSQL, Redis.</li>
-        <li>Поиск и фильтры на Elasticsearch и полнотекстовом поиске PostgreSQL, топ-100 в реальном времени.</li>
+        <li><strong>RAWG.io</strong> · 2018 — 2019 · Python-разработчик, backend сервиса рекомендаций видеоигр: пользовательский контент, рекомендации, поиск на Elasticsearch.</li>
+        <li><strong>GOST-group</strong> · 2016 — 2018 · Python-разработчик, веб-приложения на Django и Tornado, сервис на Go для разбора телеметрии с объектов.</li>
       </ul>
-      <p class="stack"><b>Стек:</b> Python, DRF, PostgreSQL, Celery, Elasticsearch, RabbitMQ, Docker</p>
-    </div>
-
-    <div class="company-block compact">
-      <h3>GOST-group <span class="dates">· июнь 2016 — август 2018 (2 года 3 мес.)</span></h3>
-      <p class="role">Python-разработчик · Москва</p>
-      <ul class="bullets">
-        <li>Разрабатывал веб-приложения на Django и Tornado (формы, аналитика данных, админка для геоданных) и сервис на Go для разбора бинарных данных с реальных объектов.</li>
-      </ul>
-      <p class="stack"><b>Стек:</b> Python, Django, Tornado, Go, PostgreSQL, Redis, Celery</p>
     </div>
 
     <h2>Навыки</h2>
     <dl class="skills">
-      <dt>Языки</dt><dd>Python, SQL; немного Go и Kotlin</dd>
-      <dt>Backend</dt><dd>FastAPI, Django / DRF, Flask, SQLAlchemy + Alembic, pydantic, Celery, Temporal</dd>
-      <dt>Платежи</dt><dd>интернет-эквайринг, СБП, 3DS, двухстадийные платежи, возвраты и рекуррентные платежи, BNPL, вебхуки с проверкой подписи, сверка статусов транзакций, идемпотентность</dd>
-      <dt>Данные</dt><dd>PostgreSQL, Redis, Kafka, Elasticsearch, S3</dd>
-      <dt>Авторизация</dt><dd>Keycloak, OIDC, JWT, OTP</dd>
-      <dt>Инфраструктура</dt><dd>Kubernetes, Docker, GitLab CI, Terraform, Vault, AWS</dd>
-      <dt>Observability</dt><dd>OpenTelemetry, Sentry, Prometheus, Grafana</dd>
-      <dt>Тестирование</dt><dd>pytest, Schemathesis, SonarQube</dd>
-      <dt>AI-разработка</dt><dd>Claude Code, MCP, субагенты, opencode, локальные модели (Ollama)</dd>
+      <dt>Backend</dt><dd>Python, SQL, FastAPI, Django / DRF, SQLAlchemy, Temporal, Celery</dd>
+      <dt>Платежи</dt><dd>интернет-эквайринг, СБП, 3DS, двухстадийные и рекуррентные платежи, возвраты, вебхуки, сверка, идемпотентность</dd>
+      <dt>Данные и авторизация</dt><dd>PostgreSQL, Redis, Kafka, Elasticsearch, S3, Keycloak, OIDC</dd>
+      <dt>Инфраструктура</dt><dd>Kubernetes, Docker, GitLab CI, Terraform, Vault, AWS, OpenTelemetry, Sentry, Prometheus, Grafana</dd>
+      <dt>AI-разработка</dt><dd>Claude Code — около года в ежедневной работе; архитектура, тесты и ревью на мне. MCP, LangChain, Langfuse — в личных и части рабочих проектов</dd>
     </dl>
 
-    <h2>Образование</h2>
-    <p>Академия социального управления, Москва, 2006 — 2011<br>Государственное и муниципальное управление</p>
-
-    <h2>Языки</h2>
-    <p>Русский — родной<br>Английский — B2</p>
+    <h2>Образование и языки</h2>
+    <p>Академия социального управления, государственное и муниципальное управление, 2011<br>Русский — родной, английский — B1</p>
 
     <div class="cta-row">
       <a class="btn" href="/en/cv/">English version</a>
@@ -238,7 +193,7 @@
   </main>
 
   <footer class="page-foot">
-    <span>Евгений Уваров, обновлено в <time class="updated" datetime="2026-11">ноябре 2026</time></span>
+    <span>Евгений Уваров, обновлено в <time class="updated" datetime="2026-12">декабре 2026</time></span>
     <nav><a href="/">Главная</a> · <a href="/en/cv/">English</a></nav>
   </footer>
 
