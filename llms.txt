@@ -19,5 +19,5 @@ Python, FastAPI, Django, PostgreSQL, Kafka, Redis, Kubernetes, Keycloak / OIDC, 
 
 - Email: e.uvarov@me.com
 - [GitHub](https://github.com/iamthen0ise)
-- [LinkedIn](https://www.linkedin.com/in/eugene-uvarov-30409029/)
+- [LinkedIn](https://www.linkedin.com/in/evgenii-uvarov-dev/)
 - [Telegram](https://t.me/evgenii_uvarov_dev)
