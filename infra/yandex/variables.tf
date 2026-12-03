@@ -6,30 +6,18 @@ variable "cloud_id" {
 
 variable "folder_id" {
   type        = string
-  description = "ID каталога default (там бакет euvarov и SA gh-deployment)."
+  description = "ID каталога default (там бакет зеркала и SA site-deployer)."
   default     = "b1glicpkb45ja5fenv6g"
-}
-
-variable "bucket_name" {
-  type        = string
-  description = "Существующий бакет, импортируется (import-блок в main.tf)."
-  default     = "euvarov"
 }
 
 variable "mirror_cname" {
   type        = string
-  description = "Домен зеркала на CDN. CNAME у регистратора вы добавляете сами."
+  description = "Домен зеркала. Он же имя бакета. CNAME у регистратора вы добавляете сами."
   default     = "ru.euvarov.me"
 }
 
-variable "deployer_sa_name" {
+variable "state_bucket" {
   type        = string
-  description = "Существующий сервисный аккаунт для деплоя из GitHub Actions."
-  default     = "gh-deployment"
-}
-
-variable "create_cdn" {
-  type        = bool
-  description = "Создавать CDN. false нужен только при первом выпуске сертификата (стадия 1)."
-  default     = true
+  description = "Бакет с Terraform state (создан руками, см. README). Должен совпадать с bucket в backend.tf."
+  default     = "euvarov-tfstate"
 }

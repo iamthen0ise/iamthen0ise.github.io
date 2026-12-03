@@ -1,4 +1,4 @@
-# Зеркало сайта в Yandex Object Storage (статический хостинг) за Yandex Cloud CDN.
+# Зеркало сайта в Yandex Object Storage (статический хостинг, бакет = домен, без CDN).
 # Нужны: secrets YC_S3_ACCESS_KEY_ID, YC_S3_SECRET_ACCESS_KEY; variable YC_BUCKET.
 name: Mirror to Yandex Cloud
 
@@ -10,6 +10,9 @@ on:
 concurrency:
   group: yandex-mirror
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   sync:
